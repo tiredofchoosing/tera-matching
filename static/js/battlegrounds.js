@@ -5,7 +5,6 @@
     const sortSelect = document.getElementById('selectBattlegroundSort');
     const toggleDetailsButton = document.getElementById('toggleDetails');
     const clearNavigationButton = document.getElementById('clearNavigation');
-    const clearEmptyButton = document.getElementById('clearEmptyButton');
     const saveCollapsedCheckbox = document.getElementById('saveCollapsed');
     const hideLevelCheckbox = document.getElementById('hideLevel');
     const replaceRoleIconsCheckbox = document.getElementById('replaceRoleIcons');
@@ -16,7 +15,7 @@
     const defaultSelectIndex = 4;
     const saveCollapsedId = 'battlegroundDetailsCollapsed';
 
-    let dungeonList, emptyContainer, dungeons, parties;
+    let dungeonList, emptyContainer, dungeons, parties, clearEmptyButton;
     initVariables();
 
     let collapsedElements = [];
@@ -27,6 +26,7 @@
     function initVariables() {
         dungeonList = document.getElementById('dungeonList');
         emptyContainer = document.getElementById('empty');
+        clearEmptyButton = document.getElementById('clearEmptyButton');
         dungeons = Array.from(dungeonList.getElementsByClassName('dungeon-details'));
         parties = Array.from(dungeonList.getElementsByClassName('party-details'));
     }
@@ -193,6 +193,7 @@
 
         dungeons.forEach(d => d.querySelector('.dungeon-summary').addEventListener('click', dungeonDetailsClickHandler));
         parties.forEach(p => p.addEventListener('toggle', partyDetailsToggleHandler));
+        clearEmptyButton.addEventListener('click', clearFilters);
     }
 
     function loadState() {
