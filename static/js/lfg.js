@@ -3,13 +3,12 @@
     const searchMessageInput = document.getElementById('searchLfgMessage');
     const sortSelect = document.getElementById('selectLfgSort');
     const clearNavigationButton = document.getElementById('clearNavigation');
-    const clearEmptyButton = document.getElementById('clearEmptyButton');
     const content = document.getElementById('content');
     const searchInputs = [searchMessageInput];
 
     const defaultSelectIndex = 0;
 
-    let lfgList, lfgs, emptyContainer;
+    let lfgList, lfgs, emptyContainer, clearEmptyButton;
     let openedLfgs = [];
 
     initVariables();
@@ -17,6 +16,7 @@
     function initVariables() {
         lfgList = document.getElementById('lfgList');
         emptyContainer = document.getElementById('empty');
+        clearEmptyButton = document.getElementById('clearEmptyButton');
         lfgs = Array.from(lfgList.getElementsByClassName('lfg-details'));
     }
 
@@ -92,6 +92,7 @@
         loadState();
         
         lfgs.forEach(l => l.addEventListener('toggle', lfgDetailsToggleHandler));
+        clearEmptyButton.addEventListener('click', clearFilters);
     }
 
     function loadState() {
