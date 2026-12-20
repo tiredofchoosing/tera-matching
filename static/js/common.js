@@ -1,6 +1,6 @@
 (function() {
 
-    const cssVer = 'min.css?v=0.3.2';
+    const cssVer = 'min.css?v=0.3.4';
     const styleLink = document.getElementById('styleLink');
     const themeColor = document.getElementById('themeColor');
     const navbarBgColors = {
