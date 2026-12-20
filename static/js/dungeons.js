@@ -7,7 +7,6 @@
     const rankSelect = document.getElementById('selectDungeonRank');
     const toggleDetailsButton = document.getElementById('toggleDetails');
     const clearNavigationButton = document.getElementById('clearNavigation');
-    const clearEmptyButton = document.getElementById('clearEmptyButton');
     const saveCollapsedCheckbox = document.getElementById('saveCollapsed');
     const mergeSupportCheckbox = document.getElementById('mergeSupportMatching');
     const hideLevelCheckbox = document.getElementById('hideLevel');
@@ -25,7 +24,7 @@
     const defaultRankSelectIndex = 0;
     const saveCollapsedId = 'dungeonDetailsCollapsed';
 
-    let dungeonList, emptyContainer, dungeons, dungeonsOld, parties;
+    let dungeonList, emptyContainer, dungeons, dungeonsOld, parties, clearEmptyButton;
     initVariables();
 
     let collapsedElements = [];
@@ -36,6 +35,7 @@
     function initVariables() {
         dungeonList = document.getElementById('dungeonList');
         emptyContainer = document.getElementById('empty');
+        clearEmptyButton = document.getElementById('clearEmptyButton');
         dungeons = Array.from(dungeonList.getElementsByClassName('dungeon-details'));
         parties = Array.from(dungeonList.getElementsByClassName('party-details'));
         dungeonsOld = null;
@@ -351,6 +351,7 @@
 
         dungeons.forEach(d => d.querySelector('.dungeon-summary').addEventListener('click', dungeonDetailsClickHandler));
         parties.forEach(p => p.addEventListener('toggle', partyDetailsToggleHandler));
+        clearEmptyButton.addEventListener('click', clearFilters);
     }
 
     function loadState() {

@@ -7,7 +7,6 @@
     const sortSelect = document.getElementById('selectPlayerSort');
     const classSelect = document.getElementById('selectPlayerClass');
     const clearNavigationButton = document.getElementById('clearNavigation');
-    const clearEmptyButton = document.getElementById('clearEmptyButton');
     const content = document.getElementById('content');
     const searchInputs = [searchNameInput, searchLevelInput, searchItemLevelInput, searchGuildInput];
     const selects = [sortSelect, classSelect];
@@ -15,7 +14,7 @@
     const defaultSelectIndex = 1;
     const defaultClassSelectIndex = 0;
 
-    let playersTableRoot, playersList, emptyContainer, players;
+    let playersTableRoot, playersList, emptyContainer, players, clearEmptyButton;
     initVariables();
 
     // functions
@@ -23,6 +22,7 @@
         playersTableRoot = document.getElementById('playersTableRoot');
         playersList = document.getElementById('playersTableBody');
         emptyContainer = document.getElementById('empty');
+        clearEmptyButton = document.getElementById('clearEmptyButton');
         players = playersList != null ? Array.from(playersList.getElementsByClassName('player-details')) : [];
     }
 
@@ -132,6 +132,8 @@
     function refresh() {
         initVariables();
         loadState();
+ 
+        clearEmptyButton.addEventListener('click', clearFilters);
     }
 
     function loadState() {
